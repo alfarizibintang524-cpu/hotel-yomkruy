@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="700" viewBox="0 0 1000 700" role="img" aria-labelledby="title">
+  <title>Foto kamar belum tersedia</title>
+  <rect width="1000" height="700" fill="#eaf0ef"/>
+  <path d="M0 460h1000v240H0z" fill="#d9e3e1"/>
+  <rect x="210" y="215" width="580" height="280" rx="18" fill="#fff" stroke="#bfd0cd" stroke-width="12"/>
+  <path d="M235 345h530v135H235z" fill="#c6d9d5"/>
+  <path d="M280 270h190v65H280zM490 270h230v65H490z" fill="#e3eeeb"/>
+  <path d="M180 495v54m640-54v54" stroke="#8fa9a4" stroke-width="18" stroke-linecap="round"/>
+  <text x="500" y="615" fill="#506b66" font-family="Arial,sans-serif" font-size="30" text-anchor="middle">Foto kamar belum tersedia</text>
+</svg>

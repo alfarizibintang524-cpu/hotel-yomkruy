@@ -1,36 +1,59 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Hotel Kita - Sistem Booking Hotel
 
-## Getting Started
+Aplikasi booking hotel untuk praktikum keamanan basis data. Dibuat dengan Next.js App Router, JavaScript, Server Components, Server Actions, MySQL, dan CSS biasa.
 
-First, run the development server:
+## Persiapan
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+1. Jalankan MySQL dari Laragon.
+2. Buka phpMyAdmin, pilih **Import**, pilih `database/web_hotel.sql`, lalu jalankan import. Skrip membuat tabel `users`, `kamar`, `booking`, serta akun dan empat kamar demo. Database `web_hotel` juga dibuat jika belum ada.
+3. Buat `.env.local` di folder utama project. Contoh:
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+   ```env
+   DB_HOST=localhost
+   DB_PORT=3306
+   DB_USER=root
+   DB_PASSWORD=
+   DB_NAME=web_hotel
+   SESSION_SECRET=ganti-dengan-random-secret-minimal-32-karakter
+   ```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+   Ganti `DB_PASSWORD` sesuai password MySQL lokal dan isi `SESSION_SECRET` dengan nilai acak rahasia. File `.env.local` tidak boleh dibagikan atau dimasukkan ke Git.
+4. Pasang dependency dan jalankan aplikasi:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+   ```bash
+   npm install
+   npm run dev
+   ```
 
-## Learn More
+5. Buka `http://localhost:3000`.
 
-To learn more about Next.js, take a look at the following resources:
+## Akun demo
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| Role | Username | Password |
+|---|---|---|
+| Admin | `admin` | `admin123` |
+| Manager | `manager` | `manager123` |
+| Resepsionis | `resepsionis` | `resep123` |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Password disimpan sebagai MD5 sesuai persyaratan praktikum dan menu **Kelola User** menampilkan hash untuk demonstrasi. MD5 tidak aman untuk aplikasi produksi; ganti dengan algoritma password modern sebelum digunakan di luar lingkungan ujian.
 
-## Deploy on Vercel
+## Fitur dan akses
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- **Admin:** dashboard, kamar (CRUD), booking (buat/check-out/batal), laporan, dan kelola user.
+- **Manager:** dashboard, kamar (lihat), dan laporan.
+- **Resepsionis:** dashboard, kamar (lihat), dan booking (buat/check-out/batal).
+- Server memeriksa session dan role pada halaman dan Server Action. Session menggunakan cookie `httpOnly` bertanda tangan HMAC-SHA256.
+- Input SQL dikirim melalui placeholder parameter `?`. Pembuatan booking mengunci kamar dan menyimpan booking serta perubahan status kamar dalam satu transaksi.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Checklist pengujian manual
+
+1. Login dengan ketiga role dan pastikan nama/role ditampilkan di dashboard.
+2. Sebagai manager, buka `/booking` dan `/users`; keduanya harus diarahkan kembali ke dashboard.
+3. Sebagai resepsionis, buka `/laporan` dan `/users`; keduanya harus diarahkan kembali ke dashboard.
+4. Sebagai manager/resepsionis, pastikan tidak ada tombol tambah, edit, atau hapus kamar.
+5. Sebagai admin, tambah, edit, dan hapus kamar; konfirmasi penghapusan harus muncul.
+6. Sebagai resepsionis/admin, buat booking dengan kamar tersedia, lalu pastikan kamar berubah menjadi **Terisi** dan total harga sesuai jumlah malam.
+7. Proses check-out dan pembatalan booking aktif; pastikan status kamar kembali **Tersedia**.
+8. Periksa laporan: jumlah per status dan pendapatan hanya menjumlahkan booking aktif dan selesai.
+9. Sebagai admin, tambah user dan pastikan kolom password berisi 32 karakter hash, bukan password asli.
+10. Coba username/password salah dan pastikan pesan error tampil. Logout lalu akses halaman terlindungi; harus diarahkan ke login.
