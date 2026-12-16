@@ -14,10 +14,11 @@ Aplikasi booking hotel untuk praktikum keamanan basis data. Dibuat dengan Next.j
    DB_USER=root
    DB_PASSWORD=
    DB_NAME=web_hotel
+   DB_SSL=false
    SESSION_SECRET=ganti-dengan-random-secret-minimal-32-karakter
    ```
 
-   Ganti `DB_PASSWORD` sesuai password MySQL lokal dan isi `SESSION_SECRET` dengan nilai acak rahasia. File `.env.local` tidak boleh dibagikan atau dimasukkan ke Git.
+   Ganti `DB_PASSWORD` sesuai password MySQL lokal dan isi `SESSION_SECRET` dengan nilai acak rahasia. Gunakan `DB_SSL=true` untuk database yang mewajibkan TLS. File `.env.local` tidak boleh dibagikan atau dimasukkan ke Git.
 4. Pasang dependency dan jalankan aplikasi:
 
    ```bash
